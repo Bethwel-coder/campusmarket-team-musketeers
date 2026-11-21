@@ -1,0 +1,95 @@
+[
+  {
+    "id": "denim-jacket",
+    "name": "Classic Denim Jacket",
+    "category": "Fashion",
+    "price": 1559,
+    "stock": 12,
+    "tag": "New",
+    "newArrival": true,
+    "image": "images/denim-jacket.jpg",
+    "alt": "Classic mid-wash blue denim jacket laid flat on a light background",
+    "description": "A timeless mid-wash denim jacket cut for everyday campus wear. The sturdy cotton denim softens with each wash, and the button-through front layers easily over hoodies or tees for cool evenings. Features two chest pockets, two side pockets, and adjustable button cuffs."
+  },
+  {
+    "id": "wireless-headphones",
+    "name": "Wireless Headphones",
+    "category": "Electronics",
+    "price": 1299,
+    "stock": 5,
+    "tag": "-20%",
+    "sale": true,
+    "image": "images/wireless-headphones.jpg",
+    "alt": "Black over-ear wireless Bluetooth headphones with padded cushions",
+    "description": "Over-ear Bluetooth headphones with soft padded cushions and passive noise isolation to help you focus during study sessions. Enjoy up to 20 hours of playback on a single charge, a built-in microphone for calls, and quick USB-C charging."
+  },
+  {
+    "id": "leather-watch",
+    "name": "Leather Watch",
+    "category": "Accessories",
+    "price": 1819,
+    "stock": 3,
+    "image": "images/leather-watch.jpg",
+    "alt": "Analog wristwatch with a brown leather strap and a round white dial",
+    "description": "A minimalist analog watch with a genuine leather strap and a clean round white dial. Reliable quartz movement keeps accurate time, while the slim case pairs well with both casual and formal outfits. Water resistant for everyday splashes."
+  },
+  {
+    "id": "table-lamp",
+    "name": "Modern Table Lamp",
+    "category": "Home & Living",
+    "price": 2729,
+    "stock": 0,
+    "tag": "Hot",
+    "image": "images/table-lamp.jpg",
+    "alt": "Adjustable modern LED desk lamp glowing warm white on a study desk",
+    "description": "An adjustable LED desk lamp with warm and cool light modes to match late-night study or early-morning reading. The flexible arm directs light exactly where you need it, and the energy-saving LED stays cool to the touch."
+  },
+  {
+    "id": "canvas-sneakers",
+    "name": "Canvas Sneakers",
+    "category": "Fashion",
+    "price": 1949,
+    "stock": 9,
+    "image": "images/canvas-sneakers.jpg",
+    "alt": "Pair of white low-top canvas sneakers with rubber soles",
+    "description": "Lightweight low-top canvas sneakers with a cushioned insole and durable rubber sole. The classic clean silhouette goes with everything, and the breathable canvas keeps your feet comfortable through a full day of classes."
+  },
+  {
+    "id": "smart-speaker",
+    "name": "Smart Speaker",
+    "category": "Electronics",
+    "price": 1689,
+    "stock": 6,
+    "tag": "-15%",
+    "sale": true,
+    "image": "images/smart-speakers.jpg",
+    "alt": "Small cylindrical voice controlled smart speaker resting on a table",
+    "description": "A compact voice-controlled smart speaker that delivers surprisingly rich, room-filling sound for your dorm room. Stream music wirelessly, set reminders, and get quick answers hands-free. Small enough to fit on any shelf or desk."
+  },
+  {
+    "id": "books",
+    "name": "Books",
+    "category": "Stationaries",
+    "price": 850,
+    "stock": 20,
+    "tag": "Sale",
+    "sale": true,
+    "newArrival": true,
+    "image": "images/library.png",
+    "alt": "Stack of assorted study books arranged on a library shelf",
+    "description": "An assorted set of study books and notebooks to keep your coursework organised across every subject. Quality paper stands up to highlighters and ink, and the durable covers survive being tossed in and out of a backpack all semester."
+  },
+  {
+    "id": "pens",
+    "name": "Pens",
+    "category": "Stationaries",
+    "price": 150,
+    "stock": 40,
+    "tag": "Sale",
+    "sale": true,
+    "newArrival": true,
+    "image": "images/pens.png",
+    "alt": "Set of ballpoint pens grouped together on a desk",
+    "description": "A set of smooth-writing ballpoint pens that glide across the page, perfect for fast lecture notes and quick to-do lists. The comfortable grip reduces hand fatigue during long writing sessions, and the reliable ink dries quickly to avoid smudging."
+  }
+]
