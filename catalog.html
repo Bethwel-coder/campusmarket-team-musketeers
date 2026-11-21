@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusMarket | Product Catalog</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <header class="header">
+    <div class="container nav">
+      <a href="index.html" class="logo">Campus<span>Market</span></a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="catalog.html">Shop</a></li>
+          <li><a href="register.html">Register</a></li>
+        </ul>
+      </nav>
+      <div class="nav-icons">
+        <a href="cart.html" aria-label="Cart" class="cart">&#128722;<span class="cart-count" style="display:none;">0</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" id="catalog">
+      <div class="container">
+        <div class="section-head">
+          <h1>Product Catalog</h1>
+          <p>Browse, search, and filter products from your campus marketplace.</p>
+        </div>
+
+        <div class="catalog-controls">
+          <div class="search-row">
+            <input type="text" id="searchBox" placeholder="Search products..." />
+            <button type="button" id="clearSearchBtn" class="clear-search">Clear</button>
+          </div>
+          <div class="category-buttons">
+            <button type="button" class="cat-btn active" data-category="all">All</button>
+            <button type="button" class="cat-btn" data-category="Fashion">Fashion</button>
+            <button type="button" class="cat-btn" data-category="Electronics">Electronics</button>
+            <button type="button" class="cat-btn" data-category="Accessories">Accessories</button>
+            <button type="button" class="cat-btn" data-category="Home &amp; Living">Home &amp; Living</button>
+            <button type="button" class="cat-btn" data-category="Stationaries">Stationaries</button>
+            <button type="button" class="cat-btn" data-category="Sale">Sale</button>
+            <button type="button" class="cat-btn" data-category="New Arrivals">New Arrivals</button>
+          </div>
+          <button type="button" id="recalcBtn">Recalculate Total</button>
+          <div class="running-total">
+            Estimated Total: <span id="runningTotal">KSh 0</span>
+            <span id="shippingHint"></span>
+          </div>
+          <p id="totalNote" class="total-note"></p>
+        </div>
+
+        <div id="searchSpinner" class="search-spinner" style="display:none;">
+          <span class="spinner-circle"></span>
+          <span class="spinner-text">Searching products...</span>
+        </div>
+
+        <section class="gallery" aria-label="Filtered product gallery">
+          <h2>Featured products that match your filter</h2>
+          <div class="slideshow">
+            <button type="button" id="prevBtn" class="nav-arrow" aria-label="Previous image">&#10094;</button>
+            <div id="galleryTrack" class="gallery-track"></div>
+            <button type="button" id="nextBtn" class="nav-arrow" aria-label="Next image">&#10095;</button>
+          </div>
+          <p id="slideCounter" class="slide-counter"></p>
+        </section>
+
+        <p id="noResults" class="no-results" style="display:none;">No results found. Try a different keyword or category.</p>
+
+        <div class="product-grid">
+
+          <article class="product-card" data-id="denim-jacket">
+            <div class="product-img">
+              <span class="tag">New</span>
+              <img src="images/denim-jacket.jpg" alt="Classic mid-wash blue denim jacket displayed on a plain background" class="product-card-image" />
+            </div>
+            <div class="product-info">
+              <span class="product-cat">Fashion</span>
+              <h3>Classic Denim Jacket</h3>
+              <p class="product-desc">Timeless mid-wash denim jacket, great for layering on cool campus evenings.</p>
+              <div class="product-bottom">
+                <span class="price">KSh 1,559</span>
+                <button class="add-btn">Add to Cart</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card" data-id="wireless-headphones">
+            <div class="product-img">
+              <span class="tag sale">-20%</span>
+              <img src="images/wireless-headphones.jpg" alt="Black over-ear wireless Bluetooth headphones with padded ear cushions" class="product-card-image" />
+            </div>
+            <div class="product-info">
+              <span class="product-cat">Electronics</span>
+              <h3>Wireless Headphones</h3>
+              <p class="product-desc">Over-ear Bluetooth headphones with noise isolation and all-day battery.</p>
+              <div class="product-bottom">
+                <span class="price">KSh 1,299</span>
+                <button class="add-btn">Add to Cart</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card" data-id="leather-watch">
+            <div class="product-img">
+              <img src="images/leather-watch.jpg" alt="Analog wristwatch with a brown leather strap and round white dial" class="product-card-image" />
+            </div>
+            <div class="product-info">
+              <span class="product-cat">Accessories</span>
+              <h3>Leather Watch</h3>
+              <p class="product-desc">Minimalist analog watch with a genuine leather strap and quartz movement.</p>
+              <div class="product-bottom">
+                <span class="price">KSh 1,819</span>
+                <button class="add-btn">Add to Cart</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card" data-id="table-lamp">
+            <div class="product-img">
+              <span class="tag">Hot</span>
+              <img src="images/table-lamp.jpg" alt="Adjustable modern LED desk lamp glowing warm white" class="product-card-image" />
+            </div>
+            <div class="product-info">
+              <span class="product-cat">Home &amp; Living</span>
+              <h3>Modern Table Lamp</h3>
+              <p class="product-desc">Adjustable LED desk lamp with warm and cool light modes for late-night study.</p>
+              <div class="product-bottom">
+                <span class="price">KSh 2,729</span>
+                <button class="add-btn">Add to Cart</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card" data-id="canvas-sneakers">
+            <div class="product-img">
+              <img src="images/canvas-sneakers.jpg" alt="Pair of white low-top canvas sneakers with rubber soles" class="product-card-image" />
+            </div>
+            <div class="product-info">
+              <span class="product-cat">Fashion</span>
+              <h3>Canvas Sneakers</h3>
+              <p class="product-desc">Lightweight everyday canvas sneakers with a cushioned sole and classic look.</p>
+              <div class="product-bottom">
+                <span class="price">KSh 1,949</span>
+                <button class="add-btn">Add to Cart</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card" data-id="smart-speaker">
+            <div class="product-img">
+              <span class="tag sale">-15%</span>
+              <img src="images/smart-speakers.jpg" alt="Compact cylindrical voice controlled smart speaker" class="product-card-image" />
+            </div>
+            <div class="product-info">
+              <span class="product-cat">Electronics</span>
+              <h3>Smart Speaker</h3>
+              <p class="product-desc">Compact voice-controlled smart speaker with rich sound for your dorm room.</p>
+              <div class="product-bottom">
+                <span class="price">KSh 1,689</span>
+                <button class="add-btn">Add to Cart</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card" data-id="books">
+            <div class="product-img">
+              <span class="tag sale">Sale</span>
+              <img src="images/library.png" alt="Stack of assorted study books arranged on a library shelf" class="product-card-image" />
+            </div>
+            <div class="product-info">
+              <span class="product-cat">Stationaries</span>
+              <h3>Books</h3>
+              <p class="product-desc">Assorted study books and notebooks to keep your coursework organised.</p>
+              <div class="product-bottom">
+                <span class="price">KSh 850</span>
+                <button class="add-btn">Add to Cart</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card" data-id="pens">
+            <div class="product-img">
+              <span class="tag sale">Sale</span>
+              <img src="images/pens.png" alt="Set of ballpoint pens grouped together on a desk" class="product-card-image" />
+            </div>
+            <div class="product-info">
+              <span class="product-cat">Stationaries</span>
+              <h3>Pens</h3>
+              <p class="product-desc">Smooth-writing ballpoint pens, perfect for lectures and quick notes.</p>
+              <div class="product-bottom">
+                <span class="price">KSh 150</span>
+                <button class="add-btn">Add to Cart</button>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-bottom">
+      <p>&copy; 2026 CampusMarket. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="javascript.js"></script>
+</body>
+</html>

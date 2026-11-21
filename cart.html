@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusMarket | Cart</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container nav">
+      <a href="index.html" class="logo">Campus<span>Market</span></a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="catalog.html">Shop</a></li>
+          <li><a href="register.html">Register</a></li>
+        </ul>
+      </nav>
+      <div class="nav-icons">
+        <a href="cart.html" aria-label="Cart" class="cart">&#128722;<span class="cart-count">0</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="section">
+      <div class="section-head">
+        <h1>Your Cart</h1>
+        <p>Review the items in your cart and update quantities before checkout.</p>
+      </div>
+
+      <div id="cartArea">
+        <p id="emptyCartMsg">Your cart is empty.</p>
+        <table id="cartTable" class="cart-table" style="display:none;">
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Price</th>
+              <th>Qty</th>
+              <th>Line</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="cartBody"></tbody>
+          <tfoot>
+            <tr>
+              <td colspan="3" style="text-align:right;">Total:</td>
+              <td id="cartTotal">KSh 0</td>
+              <td></td>
+            </tr>
+          </tfoot>
+        </table>
+
+        <div id="cartActions" style="margin-top:16px; display:none;">
+          <button id="clearCartBtn">Clear Cart</button>
+          <button id="checkoutBtn" class="primary-btn">Checkout</button>
+        </div>
+
+        <!-- Delivery details for checkout. Hidden until the button is pressed. -->
+        <form id="checkoutForm" class="checkout-form" novalidate style="display:none;">
+          <h3>Delivery details</h3>
+          <label for="checkoutName">Full name</label>
+          <input type="text" id="checkoutName" name="name" placeholder="Who should we deliver to?" required>
+          <label for="checkoutPhone">Phone</label>
+          <input type="tel" id="checkoutPhone" name="phone" placeholder="07xx xxx xxx" required>
+          <label for="checkoutAddress">Delivery address</label>
+          <input type="text" id="checkoutAddress" name="address" placeholder="Hostel, room or street" required>
+          <label for="checkoutPayment">Payment method</label>
+          <select id="checkoutPayment" name="payment">
+            <option value="mpesa">M-Pesa</option>
+            <option value="card">Card</option>
+            <option value="cash">Cash on delivery</option>
+          </select>
+          <p class="hint-text">Delivery is free on orders of KSh 2,000 and above, otherwise KSh 150.</p>
+          <div class="checkout-buttons">
+            <button type="submit" class="primary-btn">Place order</button>
+            <button type="button" id="cancelCheckout" class="btn-ghost-dark">Cancel</button>
+          </div>
+          <p class="error" id="checkoutMsg"></p>
+        </form>
+      </div>
+
+      <!-- Order history: read straight from the orders tables. -->
+      <section id="ordersArea" class="orders-area" style="display:none;">
+        <h2>Your orders</h2>
+        <div id="ordersList"></div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-bottom">
+      <p>&copy; 2026 CampusMarket. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="javascript.js"></script>
+</body>
+</html>

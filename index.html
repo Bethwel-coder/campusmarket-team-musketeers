@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusMarket | Modern Ecommerce Store</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <header class="header">
+    <div class="container nav">
+      <a href="index.html" class="logo">Campus<span>Market</span></a>
+
+      <nav>
+        <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="catalog.html">Shop</a></li>
+        <li><a href="#categories">Categories</a></li>
+        <li><a href="register.html">Register</a></li>
+       </ul>
+      </nav>
+
+      <div class="nav-icons">
+        <a href="#" aria-label="Search" class="search-toggle" aria-controls="searchPanel">&#128269;</a>
+        <a href="cart.html" aria-label="Cart" class="cart">&#128722;<span class="cart-count" style="display:none;">0</span></a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Menu">&#9776;</button>
+      </div>
+    </div>
+    <div class="search-panel" id="searchPanel">
+      <div class="container search-panel-inner">
+        <input type="text" id="homeSearch" class="home-search-input" placeholder="Search products..." />
+        <button type="button" id="homeSearchBtn" class="home-search-btn">Search</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="container hero-content">
+      <div class="hero-text">
+        <span class="badge">New Season 2026</span>
+        <h1>Discover Your <br />Perfect Style</h1>
+        <p>Shop the latest trends with unbeatable prices. Quality products delivered right to your doorstep.</p>
+        <div class="hero-btns">
+          <a href="catalog.html" class="btn btn-primary">Shop Now</a>
+          <a href="catalog.html" class="btn btn-outline">Browse Categories</a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <div class="hero-card">
+          <span class="sale-tag">-70%</span>
+            <img src="images/fashion.jpg" alt="Model wearing pieces from the summer fashion collection" class="hero-card-image" />
+          <div class="hero-card-body">
+            <h3>Summer Collection</h3>
+            <p>Up to 70% off</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="features">
+    <div class="container features-grid">
+      <div class="feature"><span>&#128666;</span><div><h4>Free Shipping</h4><p>On orders over KSh 6,500</p></div></div>
+      <div class="feature"><span>&#128179;</span><div><h4>Secure Payment</h4><p>100% protected</p></div></div>
+      <div class="feature"><span>&#8617;</span><div><h4>Easy Returns</h4><p>30 day policy</p></div></div>
+      <div class="feature"><span>&#128222;</span><div><h4>24/7 Support</h4><p>Dedicated help</p></div></div>
+    </div>
+  </section>
+
+  <section class="section" id="categories">
+    <div class="container">
+      <div class="section-head">
+        <h2>Shop by Category</h2>
+        <p>Explore our wide range of products</p>
+      </div>
+      <div class="category-grid">
+        <a href="catalog.html" class="category-card c1 category-fashion">
+            <img src="images/outfit.jpg" alt="Styled fashion outfit on a clothing display" class="category-card-image" />
+          <div class="category-card-content">
+            <h3>Fashion</h3>
+            <span>120+ items</span>
+          </div>
+        </a>
+        <a href="catalog.html" class="category-card c2">
+            <img src="images/Consumer-Electronics.png" alt="Assorted consumer electronics devices arranged together" class="category-card-image" />
+          <div class="category-card-content">
+            <h3>Electronics</h3>
+            <span>85+ items</span>
+          </div>
+        </a>
+        <a href="catalog.html" class="category-card c3">
+            <img src="images/home&living.jpg" alt="Cozy home and living room decor setup" class="category-card-image" />
+          <div class="category-card-content">
+            <h3>Home &amp; Living</h3>
+            <span>60+ items</span>
+          </div>
+        </a>
+        <a href="catalog.html" class="category-card c4">
+            <img src="images/accessories.jpg" alt="Fashion accessories including bags and watches" class="category-card-image" />
+          <div class="category-card-content">
+            <h3>Accessories</h3>
+            <span>95+ items</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="featured">
+    <div class="container">
+      <div class="section-head">
+        <h2>Featured Products</h2>
+        <p>Handpicked favorites just for you</p>
+      </div>
+
+      <div class="product-grid">
+
+        <div class="product-card" data-id="denim-jacket">
+          <div class="product-img p1">
+            <span class="tag">New</span>
+            <img src="images/denim-jacket.jpg" alt="Classic mid-wash blue denim jacket displayed on a plain background" class="product-card-image" />
+          </div>
+          <div class="product-info">
+            <span class="product-cat">Fashion</span>
+            <h3>Classic Denim Jacket</h3>
+            <div class="rating">&#9733;&#9733;&#9733;&#9733;&#9734; <span>(48)</span></div>
+            <div class="product-bottom">
+              <span class="price">KSh 1,559</span>
+              <button class="add-btn">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card" data-id="wireless-headphones">
+          <div class="product-img p2">
+            <span class="tag sale">-20%</span>
+            <img src="images/wireless-headphones.jpg" alt="Black over-ear wireless Bluetooth headphones with padded ear cushions" class="product-card-image" />
+          </div>
+          <div class="product-info">
+            <span class="product-cat">Electronics</span>
+            <h3>Wireless Headphones</h3>
+            <div class="rating">&#9733;&#9733;&#9733;&#9733;&#9733; <span>(126)</span></div>
+            <div class="product-bottom">
+              <span class="price">KSh 1,299 <del>KSh 1,560</del></span>
+              <button class="add-btn">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card" data-id="leather-watch">
+          <div class="product-img p3">
+            <img src="images/leather-watch.jpg" alt="Analog wristwatch with a brown leather strap and round white dial" class="product-card-image" />
+          </div>
+          <div class="product-info">
+            <span class="product-cat">Accessories</span>
+            <h3>Leather Watch</h3>
+            <div class="rating">&#9733;&#9733;&#9733;&#9733;&#9734; <span>(73)</span></div>
+            <div class="product-bottom">
+              <span class="price">KSh 1,819</span>
+              <button class="add-btn">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card" data-id="table-lamp">
+          <div class="product-img p4">
+            <span class="tag">Hot</span>
+            <img src="images/table-lamp.jpg" alt="Adjustable modern LED desk lamp glowing warm white" class="product-card-image" />
+          </div>
+          <div class="product-info">
+            <span class="product-cat">Home &amp; Living</span>
+            <h3>Modern Table Lamp</h3>
+            <div class="rating">&#9733;&#9733;&#9733;&#9733;&#9733; <span>(91)</span></div>
+            <div class="product-bottom">
+              <span class="price">KSh 2,729</span>
+              <button class="add-btn">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card" data-id="canvas-sneakers">
+          <div class="product-img p5">
+            <img src="images/canvas-sneakers.jpg" alt="Pair of white low-top canvas sneakers with rubber soles" class="product-card-image" />
+          </div>
+          <div class="product-info">
+            <span class="product-cat">Fashion</span>
+            <h3>Canvas Sneakers</h3>
+            <div class="rating">&#9733;&#9733;&#9733;&#9734;&#9734; <span>(34)</span></div>
+            <div class="product-bottom">
+              <span class="price">KSh 1,949</span>
+              <button class="add-btn">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card" data-id="smart-speaker">
+          <div class="product-img p6">
+            <span class="tag sale">-15%</span>
+            <img src="images/smart-speakers.jpg" alt="Compact cylindrical voice controlled smart speaker" class="product-card-image" />
+          </div>
+          <div class="product-info">
+            <span class="product-cat">Electronics</span>
+            <h3>Smart Speaker</h3>
+            <div class="rating">&#9733;&#9733;&#9733;&#9733;&#9734; <span>(58)</span></div>
+              <div class="product-bottom">
+              <span class="price">KSh 1,689 <del>KSh 1,950</del></span>
+              <button class="add-btn">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="newsletter" id="newsletter">
+    <div class="container newsletter-box">
+      <h2>Subscribe to Our Newsletter</h2>
+      <p>Get the latest updates on new products and upcoming sales.</p>
+      <form class="newsletter-form" id="newsletterForm" novalidate>
+        <input type="email" placeholder="Enter your email address" required />
+        <button type="submit" class="btn btn-primary">Subscribe</button>
+      </form>
+      <p id="newsletterMsg" class="newsletter-msg"></p>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <a href="index.html" class="logo">Campus<span>Market</span></a>
+        <p>Your one-stop shop for quality products at affordable prices. Shopping made easy.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul><li><a href="index.html">Home</a></li><li><a href="catalog.html">Shop</a></li><li><a href="#categories">Categories</a></li><li><a href="register.html">Register</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <h4>Customer Service</h4>
+        <ul><li><a href="#">Contact Us</a></li><li><a href="#">Shipping Info</a></li><li><a href="#">Returns</a></li><li><a href="#">FAQ</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <h4>Follow Us</h4>
+        <div class="socials">
+          <a href="#" aria-label="Facebook">f</a><a href="#" aria-label="Instagram">&#9673;</a><a href="#" aria-label="Twitter">X</a><a href="#" aria-label="YouTube">&#9654;</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 CampusMarket. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="javascript.js"></script>
+</body>
+</html>
