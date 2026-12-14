@@ -1,6 +1,6 @@
 # CampusMarket
 
-**Team Name:** webdevtrio
+**Team Name:** musketeers
 **Course:** CCS 2314 (Web-Based Programming II)
 **Live Site:**
 
