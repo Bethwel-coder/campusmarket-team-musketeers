@@ -16,26 +16,32 @@ if ($method === 'GET') {
         'ok'              => true,
         'loggedIn'        => $user !== null,
         'user'            => $user,
-        'rememberedEmail' => $rememberedEmail
+        'rememberedEmail' => $rememberedEmail,
+        'csrfToken'       => csrfToken()
     ));
 }
 
 requireMethod('POST');
+requireCsrf();
 
 $body = readJsonBody();
 if ($body === null) {
     sendError('Request body must be valid JSON.', 400);
 }
 
-$email = isset($body['email']) ? trim($body['email']) : '';
-$password = isset($body['password']) ? $body['password'] : '';
+$email = inputString($body,'email');
+$password = isset($body['password']) && is_string($body['password']) ? $body['password'] : '';
+
 $remember = !empty($body['remember']);
 
 if ($email === '' || $password === '') {
     sendError('Please fill in both fields.', 422);
 }
-if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+if (strlen($email) > 190 || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
     sendError('Enter a valid email like name@example.com.', 422);
+}
+if (mb_strlen($password) > 72) {
+    sendError('Incorrect email or password.', 401);
 }
 
 
@@ -44,9 +50,11 @@ $match = dbOne(
     array(':email' => $email)
 );
 
-if ($match === null || !password_verify($password, $match['password_hash'])) {
-    
-    
+$dummyHash = '$2y$10$tTrQ/T4fIdnL6k82ZqvYkOr9xffVtOZa/mxdJCeLV0dNFwEnt5eya';
+$hashToCheck = $match === null ? $dummyHash : $match['password_hash'];
+$passwordOk = password_verify($password, $hashToCheck);
+
+if ($match === null || !$passwordOk) {
     sendError('Incorrect email or password.', 401);
 }
 
@@ -56,15 +64,10 @@ $_SESSION['last_active'] = time();
 
 
 if ($remember) {
-    setcookie(COOKIE_EMAIL, $email, array(
-        'expires'  => time() + REMEMBER_SECONDS,
-        'path'     => '/',
-        'httponly' => false,   
-        'samesite' => 'Lax'
-    ));
+    setPrefCookie(COOKIE_EMAIL, $email, time() + REMEMBER_SECONDS);
 } else {
     
-    setcookie(COOKIE_EMAIL, '', array('expires' => time() - 3600, 'path' => '/'));
+expirePrefCookie(COOKIE_EMAIL);
 }
 
 
@@ -82,5 +85,6 @@ sendJson(array(
     'ok'       => true,
     'message'  => 'Login successful! Welcome back, ' . $match['full_name'] . '.',
     'user'     => currentUser(),
-    'remember' => $remember
+    'remember' => $remember,
+    'csrfToken' => csrfToken()
 ));

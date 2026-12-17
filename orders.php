@@ -4,18 +4,25 @@ require __DIR__ . '/config.php';
 
 requireMethod('GET');
 requireLogin();
+requireCsrf();
 
 $user = currentUser();
 $userId = (int) $user['id'];
 
 
 if (isset($_GET['code']) && $_GET['code'] !== '') {
+    $code = is_string($_GET['code']) ? strtoupper(trim($_GET['code'])) : '';
+    if (!preg_match('/^[A-Z0-9]{8}$/', $code)) {
+        sendError('Invalid order code.', 422);
+    }
+
     $order = dbOne(
         'SELECT order_id, order_code, subtotal, delivery_fee, total, status,
-                delivery_name, delivery_address, payment_method, placed_at
+                delivery_name,delivery_phone, delivery_address, payment_method,
+                payment_phone, payment_reference, placed_at
          FROM orders
          WHERE order_code = :code AND user_id = :uid',
-        array(':code' => trim($_GET['code']), ':uid' => $userId)
+        array(':code' => $code, ':uid' => $userId)
     );
 
     if ($order === null) {
@@ -27,6 +34,15 @@ if (isset($_GET['code']) && $_GET['code'] !== '') {
          FROM order_items WHERE order_id = :oid ORDER BY order_item_id',
         array(':oid' => (int) $order['order_id'])
     );
+    $order['subtotal'] = (float) $order['subtotal'];
+    $order['delivery_fee'] = (float) $order['delivery_fee'];
+    $order['total'] = (float) $order['total'];
+     $order['placed_at'] = isoTime($order['placed_at']);
+     foreach ($items as $i => $line) {
+         $items[$i]['unit_price'] = (float) $line['unit_price'];
+         $items[$i]['line_total'] = (float) $line['line_total'];
+        $items[$i]['quantity'] = (int) $line['quantity'];
+     }
 
     $order['placed_at'] = isoTime($order['placed_at']);
     foreach ($items as $i => $line) {
@@ -43,7 +59,7 @@ $orders = dbAll(
             (SELECT COALESCE(SUM(quantity), 0) FROM order_items i WHERE i.order_id = o.order_id) AS item_count
      FROM orders o
      WHERE o.user_id = :uid
-     ORDER BY o.placed_at DESC, o.order_id DESC',
+     ORDER BY o.placed_at DESC, o.order_id DESC LIMIT 100',
     array(':uid' => $userId)
 );
 

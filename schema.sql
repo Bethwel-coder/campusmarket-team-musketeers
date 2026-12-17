@@ -74,7 +74,7 @@ CREATE TABLE IF NOT EXISTS carts (
     created_at DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     PRIMARY KEY (cart_id),
-    UNIQUE KEY uq_cart_open (user_id, status),
+    KEY idx_cart_user_status (user_id, status),
     CONSTRAINT fk_cart_user FOREIGN KEY (user_id)
         REFERENCES users (user_id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -105,6 +105,8 @@ CREATE TABLE IF NOT EXISTS orders (
     delivery_phone   VARCHAR(30)  NOT NULL,
     delivery_address VARCHAR(255) NOT NULL,
     payment_method   VARCHAR(30)  NOT NULL DEFAULT 'mpesa',
+    payment_phone    VARCHAR(30)  DEFAULT NULL,
+    payment_reference VARCHAR(40)  DEFAULT NULL,
     placed_at    DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
     PRIMARY KEY (order_id),
     UNIQUE KEY uq_order_code (order_code),

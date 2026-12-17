@@ -4,13 +4,44 @@
 
 
 
-define('DB_DRIVER', 'mysql');
+function dbSetting($name, $default)
+{
+    $value = getenv($name);
+    if ($value !== false && $value !== '') {
+        return $value;
+    }
+    return $default;
+}
 
-define('DB_HOST', '127.0.0.1');
-define('DB_PORT', '3307');
-define('DB_NAME', 'campusmarket');
-define('DB_USER', 'root');
-define('DB_PASS', 'Calistus2022'); 
+if (isset($_ENV[$name]) && $_ENV[$name] !== '') {
+        return $_ENV[$name];
+    }
+
+    static $local = null;
+    if ($local === null) {
+        $local = array();
+        $file = __DIR__ . DIRECTORY_SEPARATOR . 'db.local.php';
+        if (is_file($file)) {
+           $loaded = require $file;
+           if (is_array($loaded)) {
+                $local = $loaded;
+            }
+        }
+    }
+
+    if (isset($local[$name]) && $local[$name] !== '') {
+        return $local[$name];
+    }
+
+    return $default;
+}
+
+define('DB_DRIVER', dbSetting('DB_DRIVER', 'mysql'));
+define('DB_HOST', dbSetting('DB_HOST', '127.0.0.1'));
+define('DB_PORT', dbSetting('DB_PORT', '3306'));
+define('DB_NAME', dbSetting('DB_NAME', 'campusmarket'));
+define('DB_USER', dbSetting('DB_USER', 'root'));
+define('DB_PASS', dbSetting('DB_PASS', ''));
 
 
 function db()
@@ -36,10 +67,10 @@ function db()
             $pdo = new PDO($dsn, DB_USER, DB_PASS, $options);
         }
     } catch (PDOException $e) {
-        
-        http_response_code(503);
-        header('Content-Type: application/json; charset=utf-8');
-        echo json_encode(array(
+        error_log('Database connection failed: ' . $e->getMessage());
+         http_response_code(503);
+         header('Content-Type: application/json; charset=utf-8');
+         echo json_encode(array(
             'ok'    => false,
             'error' => 'The database is not reachable. Is MySQL running in XAMPP?'
         ));

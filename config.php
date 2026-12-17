@@ -1,34 +1,21 @@
 <?php
 
-
-
-
-
+require_once __DIR__ . '/security.php';
 require_once __DIR__ . '/db.php';
-require_once dirname(__DIR__) . '/database/session_handler.php';
-
-
-
-
-
-
+$sessionHandlerFile = is_file(__DIR__ . '/session_handler.php') ? __DIR__ . '/session_handler.php' : dirname(__DIR__) . '/database/session_handler.php';
+require_once $sessionHandlerFile;
 
 
 
 if (session_status() === PHP_SESSION_NONE) {
     
-    
-    
-    
-    
-    $isHttps = (!empty($_SERVER['HTTPS']) && strtolower($_SERVER['HTTPS']) !== 'off')
-        || (isset($_SERVER['SERVER_PORT']) && (int) $_SERVER['SERVER_PORT'] === 443);
+    $isHttps = isHttps();
 
     session_set_cookie_params(array(
         'lifetime' => 0,          
         'path'     => '/',
         'domain'   => '',
-        'secure'   => $isHttps,
+        'secure'   => isHttps(),
         'httponly' => true,
         'samesite' => 'Lax'
     ));
@@ -68,9 +55,9 @@ function startUserSession($user)
 function setRememberCookie($userId, $token)
 {
     setcookie('cm_remember', $userId . ':' . $token, array(
-        'expires'  => time() + REMEMBER_SECONDS,
+        'expires'  => time() - 3600,
         'path'     => '/',
-        'secure'   => (!empty($_SERVER['HTTPS']) && strtolower($_SERVER['HTTPS']) !== 'off'),
+        'secure'   => isHttps(),
         'httponly' => true,
         'samesite' => 'Lax'
     ));
