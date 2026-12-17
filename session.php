@@ -14,5 +14,6 @@ sendJson(array(
     'user'        => $user,
     
     'rememberedEmail' => isset($_COOKIE[COOKIE_EMAIL]) ? $_COOKIE[COOKIE_EMAIL] : '',
-    'idleTimeout' => 1800
+    'idleTimeout' => 1800,
+    'csrfToken'   => csrfToken()
 ));

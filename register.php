@@ -3,32 +3,37 @@
 require __DIR__ . '/config.php';
 
 requireMethod('POST');
+requireCsrf();
 
 $body = readJsonBody();
 if ($body === null) {
     sendError('Request body must be valid JSON.', 400);
 }
 
-$fullName = isset($body['fullName']) ? trim($body['fullName']) : '';
-$email = isset($body['email']) ? trim($body['email']) : '';
-$password = isset($body['password']) ? $body['password'] : '';
-$confirm = isset($body['confirmPassword']) ? $body['confirmPassword'] : '';
+$fullName = inputString($body, 'fullName');
+$email = inputString($body, 'email');
+
+$password = isset($body['password']) && is_string($body['password']) ? $body['password'] : '';
+$confirm = isset($body['confirmPassword']) && is_string($body['confirmPassword']) ? $body['confirmPassword'] : '';
 
 
 if ($fullName === '') {
     sendError('Full name is required.', 422);
 }
-if (strlen($fullName) > 80) {
+if (mb_strlen($fullName) > 80) {
     sendError('Full name must be 80 characters or fewer.', 422);
 }
 if ($email === '') {
     sendError('Email address is required.', 422);
 }
-if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+if (strlen($email) > 190 || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
     sendError('Enter a valid email like name@example.com.', 422);
 }
 if (strlen($password) < 6) {
     sendError('Password must be at least 6 characters long.', 422);
+}
+if (strlen($password) > 72) {
+    sendError('Password must be 72 characters or fewer.', 422);
 }
 if ($password !== $confirm) {
     sendError('The two passwords do not match.', 422);
@@ -47,16 +52,15 @@ try {
         array(
             ':name'  => $fullName,
             ':email' => $email,
-            
             ':hash'  => password_hash($password, PASSWORD_DEFAULT)
         )
     );
 } catch (PDOException $e) {
     
-    
     if ((string) $e->getCode() === '23000') {
         sendError('An account with that email already exists.', 409);
     }
+    error_log('register failed: ' . $e->getMessage());
     sendError('Could not save your account. Please try again.', 500);
 }
 
@@ -72,5 +76,6 @@ $_SESSION['last_active'] = time();
 sendJson(array(
     'ok'      => true,
     'message' => 'Welcome to CampusMarket, ' . $fullName . '! Your account has been created.',
-    'user'    => currentUser()
+    'user'    => currentUser(),
+    'csrfToken' => csrfToken()
 ), 201);

@@ -37,5 +37,5 @@ INSERT INTO products (slug, name, category_id, price, stock, tag, is_sale, is_ne
 INSERT INTO users (full_name, email, password_hash) VALUES
   ('Demo Student', 'student@example.com', '$2y$10$tTrQ/T4fIdnL6k82ZqvYkOr9xffVtOZa/mxdJCeLV0dNFwEnt5eya')
   ON DUPLICATE KEY UPDATE full_name = VALUES(full_name);
-INSERT INTO contact_messages (name, email, subject, body) VALUES
-  ('Amina', 'amina@example.com', 'Delivery', 'Do you deliver to the main campus hostel?');
+INSERT INTO contact_messages (name, email, subject, body) SELECT 'Amina',
+'amina@example.com', 'Delivery', 'Do you deliver to the main campus hostel?' FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM contact_messages WHERE email = 'amina@example.com' AND subject = 'Delivery');

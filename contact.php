@@ -22,36 +22,45 @@ if ($method === 'GET') {
 
 
 requireMethod('POST');
+requireCsrf();
 
 $body = readJsonBody();
 if ($body === null) {
     sendError('Request body must be valid JSON.', 400);
 }
 
-$name = isset($body['name']) ? trim((string) $body['name']) : '';
-$email = isset($body['email']) ? trim((string) $body['email']) : '';
-$subject = isset($body['subject']) ? trim((string) $body['subject']) : '';
-$text = isset($body['body']) ? trim((string) $body['body']) : '';
+$name = inputString($body, 'name');
+$email = inputString($body, 'email');
+$subject = inputString($body, 'subject');
+$text = inputString($body, 'body');
 
-if ($name === '' || $text === '') {
-    sendError('Please include your name and a message.', 422);
+if (mb_strlen($name) > 80) {
+    sendError('Name is too long (80 characters max).', 422);
 }
-if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-    sendError('Enter a valid email so we can reply.', 422);
+if (mb_strlen($email) > 190 || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+    sendError('Email is too long (190 characters max) or invalid.', 422);
+}
+if (mb_strlen($subject) > 120) {
+    sendError('Subject is too long (120 characters max).', 422);
 }
 if (mb_strlen($text) > 2000) {
     sendError('Message is too long (2000 characters max).', 422);
 }
 
-dbRun(
-    'INSERT INTO contact_messages (name, email, subject, body) VALUES (:name, :email, :subject, :body)',
-    array(
-        ':name'    => $name,
-        ':email'   => $email,
-        ':subject' => ($subject === '' ? null : $subject),
-        ':body'    => $text
-    )
-);
+try {
+    dbRun(
+        'INSERT INTO contact_messages (name, email, subject, body) VALUES (:name, :email, :subject, :body)',
+        array(
+            ':name'    => $name,
+            ':email'   => $email,
+            ':subject' => ($subject === '' ? null : $subject),
+            ':body'    => $text
+        )
+    );
+} catch (PDOException $e) {
+    error_log('contact failed: ' . $e->getMessage());
+    sendError('We could not save your message. Please try again.', 500);
+}
 
 sendJson(array(
     'ok'      => true,
