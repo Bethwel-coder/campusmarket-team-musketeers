@@ -2,17 +2,14 @@
 
 require __DIR__ . '/config.php';
 
-
 enforceIdleTimeout();
 
 $user = currentUser();
 $userId = $user ? (int) $user['id'] : null;
 
-
 if (strtoupper($_SERVER['REQUEST_METHOD']) === 'GET') {
     sendJson(loadUserCart($userId));
 }
-
 
 requireMethod('POST');
 
@@ -26,8 +23,6 @@ $slug = isset($body['id']) ? trim((string) $body['id']) : '';
 $qty = isset($body['qty']) ? (int) $body['qty'] : 1;
 
 if ($userId === null) {
-    
-    
     sendJson(array(
         'ok'      => true,
         'guest'   => true,
@@ -47,7 +42,6 @@ switch ($action) {
             sendError('Quantity must be 1 or more.', 400);
         }
 
-        
         $product = findProductRowBySlug($slug);
         if ($product === null) {
             sendError('Unknown product id: ' . $slug, 404);
@@ -67,7 +61,6 @@ switch ($action) {
         $cartId = getOrCreateOpenCart($userId);
 
         if ($qty < 1) {
-            
             dbRun('DELETE FROM cart_items WHERE cart_id = :cid AND product_id = :pid',
                 array(':cid' => $cartId, ':pid' => (int) $product['product_id']));
             break;
@@ -99,8 +92,6 @@ switch ($action) {
         break;
 
     case 'merge':
-        
-        
         $incoming = isset($body['items']) && is_array($body['items']) ? $body['items'] : array();
         $cartId = getOrCreateOpenCart($userId);
 
