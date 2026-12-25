@@ -35,7 +35,6 @@ if (!in_array($payment, $allowedPayments, true)) {
 
 $pdo = db();
 
-
 $lines = dbAll(
     "SELECT ci.product_id, ci.quantity, ci.unit_price, p.name AS product_name, p.stock
      FROM cart_items ci
@@ -58,8 +57,7 @@ foreach ($lines as $line) {
 }
 $subtotal = money($subtotal);
 
-
-$deliveryFee = $subtotal >= 2000 ? 0.00 : 150.00;
+$deliveryFee = $subtotal >= 6500 ? 0.00 : 150.00;
 $total = money($subtotal + $deliveryFee);
 
 $orderCode = 'CM-' . date('Y') . '-' . str_pad((string) random_int(1, 99999), 5, '0', STR_PAD_LEFT);
@@ -67,7 +65,6 @@ $orderCode = 'CM-' . date('Y') . '-' . str_pad((string) random_int(1, 99999), 5,
 try {
     $pdo->beginTransaction();
 
-    
     dbRun(
         "INSERT INTO orders
             (order_code, user_id, subtotal, delivery_fee, total, status,
@@ -89,7 +86,6 @@ try {
     );
     $orderId = (int) $pdo->lastInsertId();
 
-    
     foreach ($lines as $line) {
         $qty = (int) $line['quantity'];
         $unit = (float) $line['unit_price'];
@@ -107,8 +103,6 @@ try {
             )
         );
 
-        
-        
         $updated = dbRun(
             'UPDATE products SET stock = stock - :qty WHERE product_id = :pid AND stock >= :qty',
             array(':qty' => $qty, ':pid' => (int) $line['product_id'])
@@ -118,7 +112,6 @@ try {
         }
     }
 
-    
     dbRun(
         "UPDATE carts SET status = 'converted' WHERE user_id = :uid AND status = 'open'",
         array(':uid' => $userId)
@@ -127,15 +120,12 @@ try {
     $pdo->commit();
 } catch (Throwable $e) {
     $pdo->rollBack();
-    
-    
     if ($e instanceof RuntimeException && strpos($e->getMessage(), 'Out of stock') === 0) {
         sendError($e->getMessage() . ' - your cart was not charged.', 409);
     }
     error_log('checkout failed: ' . $e->getMessage());
     sendError('We could not place your order. Nothing was charged - please try again.', 500);
 }
-
 
 sendJson(array(
     'ok'        => true,
