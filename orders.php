@@ -11,7 +11,7 @@ $userId = (int) $user['id'];
 if (isset($_GET['code']) && $_GET['code'] !== '') {
     $order = dbOne(
         'SELECT order_id, order_code, subtotal, delivery_fee, total, status,
-                delivery_name, delivery_address, payment_method, placed_at
+                delivery_name, delivery_address, payment_method, payment_reference, placed_at
          FROM orders
          WHERE order_code = :code AND user_id = :uid',
         array(':code' => trim($_GET['code']), ':uid' => $userId)
@@ -37,7 +37,7 @@ if (isset($_GET['code']) && $_GET['code'] !== '') {
 }
 
 $orders = dbAll(
-    'SELECT o.order_id, o.order_code, o.total, o.status, o.placed_at,
+    'SELECT o.order_id, o.order_code, o.total, o.status, o.payment_method, o.payment_reference, o.placed_at,
             (SELECT COALESCE(SUM(quantity), 0) FROM order_items i WHERE i.order_id = o.order_id) AS item_count
      FROM orders o
      WHERE o.user_id = :uid
