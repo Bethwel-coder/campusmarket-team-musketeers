@@ -4,23 +4,19 @@ require __DIR__ . '/config.php';
 
 $method = strtoupper($_SERVER['REQUEST_METHOD']);
 
-
-if ($method === 'GET') {
-    enforceIdleTimeout();
-}
-
 function cookieValue($name)
 {
     return isset($_COOKIE[$name]) ? $_COOKIE[$name] : '';
 }
 
 if ($method === 'GET') {
+    enforceIdleTimeout();
     sendJson(array(
-        'ok'          => true,
-        'theme'       => cookieValue(COOKIE_THEME),
+        'ok'           => true,
+        'theme'        => cookieValue(COOKIE_THEME),
         'lastCategory' => cookieValue(COOKIE_CATEGORY),
-        'savedEmail'  => cookieValue(COOKIE_EMAIL),
-        'loggedIn'    => currentUser() !== null
+        'savedEmail'   => cookieValue(COOKIE_EMAIL),
+        'loggedIn'     => currentUser() !== null
     ));
 }
 
@@ -31,9 +27,7 @@ if ($body === null) {
     sendError('Request body must be valid JSON.', 400);
 }
 
-
 $oneYear = time() + (365 * 24 * 60 * 60);
-
 
 if (isset($body['theme'])) {
     $theme = strtolower(trim((string) $body['theme']));
@@ -43,11 +37,10 @@ if (isset($body['theme'])) {
     setcookie(COOKIE_THEME, $theme, array(
         'expires'  => $oneYear,
         'path'     => '/',
-        'httponly' => false, 
+        'httponly' => false,
         'samesite' => 'Lax'
     ));
 }
-
 
 if (isset($body['category'])) {
     $category = trim((string) $body['category']);
@@ -61,7 +54,6 @@ if (isset($body['category'])) {
         'samesite' => 'Lax'
     ));
 }
-
 
 if (!empty($body['forget'])) {
     foreach (array(COOKIE_THEME, COOKIE_CATEGORY, COOKIE_EMAIL) as $name) {
