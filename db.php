@@ -1,17 +1,12 @@
 <?php
 
-
-
-
-
 define('DB_DRIVER', 'mysql');
 
-define('DB_HOST', '127.0.0.1');
-define('DB_PORT', '3307');
-define('DB_NAME', 'campusmarket');
-define('DB_USER', 'root');
-define('DB_PASS', 'Calistus2022'); 
-
+define('DB_HOST', getenv('CM_DB_HOST') ?: '127.0.0.1');
+define('DB_PORT', getenv('CM_DB_PORT') ?: '3307');
+define('DB_NAME', getenv('CM_DB_NAME') ?: 'campusmarket');
+define('DB_USER', getenv('CM_DB_USER') ?: 'root');
+define('DB_PASS', getenv('CM_DB_PASS') ?: 'Calistus2022');
 
 function db()
 {
@@ -23,7 +18,7 @@ function db()
     $options = array(
         PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
         PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-        PDO::ATTR_EMULATE_PREPARES   => false, 
+        PDO::ATTR_EMULATE_PREPARES   => false,
         PDO::ATTR_STRINGIFY_FETCHES  => false
     );
 
@@ -36,7 +31,6 @@ function db()
             $pdo = new PDO($dsn, DB_USER, DB_PASS, $options);
         }
     } catch (PDOException $e) {
-        
         http_response_code(503);
         header('Content-Type: application/json; charset=utf-8');
         echo json_encode(array(
@@ -49,14 +43,12 @@ function db()
     return $pdo;
 }
 
-
 function dbAll($sql, $params = array())
 {
     $stmt = db()->prepare($sql);
     $stmt->execute($params);
     return $stmt->fetchAll();
 }
-
 
 function dbOne($sql, $params = array())
 {
@@ -66,14 +58,12 @@ function dbOne($sql, $params = array())
     return $row === false ? null : $row;
 }
 
-
 function dbRun($sql, $params = array())
 {
     $stmt = db()->prepare($sql);
     $stmt->execute($params);
     return $stmt->rowCount();
 }
-
 
 function dbLastId()
 {
