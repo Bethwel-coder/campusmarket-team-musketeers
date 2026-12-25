@@ -2,9 +2,7 @@
 
 class CampusMarketSessionHandler implements SessionHandlerInterface
 {
-    
     private $pdo;
-    
     private $lifetime;
 
     public function __construct(PDO $pdo, $lifetime = 1800)
@@ -40,9 +38,6 @@ class CampusMarketSessionHandler implements SessionHandlerInterface
     public function write($id, $data): bool
     {
         try {
-            
-            
-            
             $check = $this->pdo->prepare('SELECT session_id FROM sessions WHERE session_id = :id');
             $check->execute(array(':id' => $id));
             $exists = (bool) $check->fetch(PDO::FETCH_ASSOC);
