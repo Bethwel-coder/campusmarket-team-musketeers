@@ -3,93 +3,131 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CampusMarket | Cart</title>
+  <title>CampusMarket | Shopping Cart</title>
   <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
 </head>
 <body>
-  <header class="header">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="header" role="banner">
     <div class="container nav">
-      <a href="index.html" class="logo">Campus<span>Market</span></a>
-      <nav>
-        <ul class="nav-links">
+      <a href="index.html" class="logo" aria-label="CampusMarket Home">Campus<span>Market</span></a>
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links" id="navLinks">
           <li><a href="index.html">Home</a></li>
           <li><a href="catalog.html">Shop</a></li>
           <li><a href="register.html">Register</a></li>
         </ul>
       </nav>
       <div class="nav-icons">
-        <a href="cart.html" aria-label="Cart" class="cart">&#128722;<span class="cart-count">0</span></a>
+        <a href="cart.html" aria-label="Shopping cart" aria-current="page" class="cart">&#128722;<span class="cart-count" style="display:none;" aria-live="polite">0</span></a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">&#9776;</button>
       </div>
     </div>
   </header>
 
-  <main class="container">
-    <section class="section">
-      <div class="section-head">
-        <h1>Your Cart</h1>
-        <p>Review the items in your cart and update quantities before checkout.</p>
-      </div>
-
-      <div id="cartArea">
-        <p id="emptyCartMsg">Your cart is empty.</p>
-        <table id="cartTable" class="cart-table" style="display:none;">
-          <thead>
-            <tr>
-              <th>Product</th>
-              <th>Price</th>
-              <th>Qty</th>
-              <th>Line</th>
-              <th>Actions</th>
-            </tr>
-          </thead>
-          <tbody id="cartBody"></tbody>
-          <tfoot>
-            <tr>
-              <td colspan="3" style="text-align:right;">Total:</td>
-              <td id="cartTotal">KSh 0</td>
-              <td></td>
-            </tr>
-          </tfoot>
-        </table>
-
-        <div id="cartActions" style="margin-top:16px; display:none;">
-          <button id="clearCartBtn">Clear Cart</button>
-          <button id="checkoutBtn" class="primary-btn">Checkout</button>
+  <main id="main-content" tabindex="-1">
+    <section class="section" id="cart-section" aria-labelledby="cart-heading">
+      <div class="container">
+        <div class="section-head">
+          <h1 id="cart-heading">Your Shopping Cart</h1>
+          <p>Free delivery on orders of <strong>KSh 6,500</strong> or more. Orders below that include a flat KSh 150 delivery fee.</p>
         </div>
 
-        <!-- Delivery details for checkout. Hidden until the button is pressed. -->
-        <form id="checkoutForm" class="checkout-form" novalidate style="display:none;">
-          <h3>Delivery details</h3>
-          <label for="checkoutName">Full name</label>
-          <input type="text" id="checkoutName" name="name" placeholder="Who should we deliver to?" required>
-          <label for="checkoutPhone">Phone</label>
-          <input type="tel" id="checkoutPhone" name="phone" placeholder="07xx xxx xxx" required>
-          <label for="checkoutAddress">Delivery address</label>
-          <input type="text" id="checkoutAddress" name="address" placeholder="Hostel, room or street" required>
-          <label for="checkoutPayment">Payment method</label>
-          <select id="checkoutPayment" name="payment">
-            <option value="mpesa">M-Pesa</option>
-            <option value="card">Card</option>
-            <option value="cash">Cash on delivery</option>
-          </select>
-          <p class="hint-text">Delivery is free on orders of KSh 2,000 and above, otherwise KSh 150.</p>
-          <div class="checkout-buttons">
-            <button type="submit" class="primary-btn">Place order</button>
-            <button type="button" id="cancelCheckout" class="btn-ghost-dark">Cancel</button>
-          </div>
-          <p class="error" id="checkoutMsg"></p>
-        </form>
-      </div>
+        <div id="cartArea" class="cart-area">
+          <p id="emptyCartMsg" class="empty-cart-msg" role="status" aria-live="polite">Your cart is empty.</p>
 
-      <!-- Order history: read straight from the orders tables. -->
-      <section id="ordersArea" class="orders-area" style="display:none;">
-        <h2>Your orders</h2>
-        <div id="ordersList"></div>
-      </section>
+          <div class="table-scroll">
+            <table id="cartTable" class="cart-table" style="display:none;">
+              <caption class="sr-only">Items currently in your shopping cart</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Product</th>
+                  <th scope="col">Price</th>
+                  <th scope="col">Quantity</th>
+                  <th scope="col">Line Total</th>
+                  <th scope="col">Action</th>
+                </tr>
+              </thead>
+              <tbody id="cartBody"></tbody>
+              <tfoot>
+                <tr>
+                  <td colspan="3"><strong>Subtotal</strong></td>
+                  <td colspan="2"><strong id="cartTotal">KSh 0</strong></td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+
+          <div id="cartActions" class="cart-actions" style="display:none;">
+            <button type="button" id="clearCartBtn" class="btn-ghost-dark">Clear Cart</button>
+            <button type="button" id="checkoutBtn" class="btn btn-primary" aria-expanded="false" aria-controls="checkoutForm">Proceed to Checkout</button>
+          </div>
+
+          <form id="checkoutForm" class="checkout-form" style="display:none;" novalidate>
+            <h2>Delivery &amp; Payment Details</h2>
+
+            <div class="field">
+              <label for="checkoutName">Full Name</label>
+              <input type="text" id="checkoutName" name="name" placeholder="Jane Doe" autocomplete="name" required />
+            </div>
+
+            <div class="field">
+              <label for="checkoutPhone">Phone Number</label>
+              <input type="tel" id="checkoutPhone" name="phone" placeholder="0712 345 678" autocomplete="tel" required />
+            </div>
+
+            <div class="field">
+              <label for="checkoutAddress">Delivery Address / Hostel</label>
+              <input type="text" id="checkoutAddress" name="address" placeholder="e.g., Main Campus Hostel, Block B, Room 12" autocomplete="street-address" maxlength="255" required />
+            </div>
+
+            <div class="field">
+              <label for="checkoutPayment">Payment Method</label>
+              <select id="checkoutPayment" name="payment">
+                <option value="mpesa">M-Pesa</option>
+                <option value="card">Card</option>
+                <option value="cash">Cash on Delivery</option>
+              </select>
+            </div>
+
+            <div id="mpesaFields" class="mpesa-fields">
+              <div class="field">
+                <label for="checkoutMpesaPhone">M-Pesa Number (optional if same as above)</label>
+                <input type="tel" id="checkoutMpesaPhone" name="mpesaPhone" placeholder="0712 345 678" />
+              </div>
+              <div class="field">
+                <label for="checkoutMpesaCode">M-Pesa Confirmation Code (optional)</label>
+                <input type="text" id="checkoutMpesaCode" name="mpesaCode" placeholder="QGH7ABC123" maxlength="10" autocomplete="off" />
+              </div>
+            </div>
+
+            <p id="checkoutMsg" class="error show" role="alert" aria-live="polite"></p>
+
+            <div class="checkout-actions">
+              <button type="submit" class="btn btn-primary">Place Order</button>
+              <button type="button" id="cancelCheckout" class="btn-ghost-dark">Cancel</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="ordersArea" style="display:none;" aria-labelledby="orders-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="orders-heading">My Orders</h2>
+          <p>View your past orders or look up an order by its code (e.g., CM-2026-00001).</p>
+        </div>
+        <div id="ordersList" class="orders-list" aria-live="polite"></div>
+      </div>
     </section>
   </main>
 
-  <footer class="footer">
+  <footer class="footer" role="contentinfo">
     <div class="footer-bottom">
       <p>&copy; 2026 CampusMarket. All rights reserved.</p>
     </div>
