@@ -17,6 +17,8 @@ $name = isset($body['name']) ? trim((string) $body['name']) : '';
 $phone = isset($body['phone']) ? trim((string) $body['phone']) : '';
 $address = isset($body['address']) ? trim((string) $body['address']) : '';
 $payment = isset($body['payment']) ? trim((string) $body['payment']) : 'mpesa';
+$mpesaPhone = isset($body['mpesaPhone']) ? trim((string) $body['mpesaPhone']) : '';
+$mpesaCode = isset($body['mpesaCode']) ? strtoupper(trim((string) $body['mpesaCode'])) : '';
 
 if ($name === '' || $phone === '' || $address === '') {
     sendError('Name, phone and delivery address are all required.', 422);
@@ -31,6 +33,19 @@ if (strlen($address) > 255) {
 $allowedPayments = array('mpesa', 'card', 'cash');
 if (!in_array($payment, $allowedPayments, true)) {
     sendError('Unknown payment method.', 422);
+}
+
+$paymentReference = null;
+if ($payment === 'mpesa') {
+    if ($mpesaPhone !== '' && !preg_match('/^(?:\+?254|0)[17][0-9]{8}$/', preg_replace('/[\s\-()]/', '', $mpesaPhone))) {
+        sendError('Enter a valid M-Pesa phone number.', 422);
+    }
+    if ($mpesaCode !== '') {
+        if (!preg_match('/^[A-Z0-9]{10}$/', $mpesaCode)) {
+            sendError('M-Pesa confirmation code must be 10 letters and numbers.', 422);
+        }
+        $paymentReference = $mpesaCode;
+    }
 }
 
 $pdo = db();
@@ -68,20 +83,21 @@ try {
     dbRun(
         "INSERT INTO orders
             (order_code, user_id, subtotal, delivery_fee, total, status,
-             delivery_name, delivery_phone, delivery_address, payment_method)
+             delivery_name, delivery_phone, delivery_address, payment_method, payment_reference)
          VALUES
             (:code, :uid, :subtotal, :fee, :total, 'pending',
-             :name, :phone, :address, :payment)",
+             :name, :phone, :address, :payment, :reference)",
         array(
-            ':code'     => $orderCode,
-            ':uid'      => $userId,
-            ':subtotal' => $subtotal,
-            ':fee'      => $deliveryFee,
-            ':total'    => $total,
-            ':name'     => $name,
-            ':phone'    => $phone,
-            ':address'  => $address,
-            ':payment'  => $payment
+            ':code'      => $orderCode,
+            ':uid'       => $userId,
+            ':subtotal'  => $subtotal,
+            ':fee'       => $deliveryFee,
+            ':total'     => $total,
+            ':name'      => $name,
+            ':phone'     => $phone,
+            ':address'   => $address,
+            ':payment'   => $payment,
+            ':reference' => $paymentReference
         )
     );
     $orderId = (int) $pdo->lastInsertId();
@@ -131,13 +147,14 @@ sendJson(array(
     'ok'        => true,
     'message'   => 'Order placed! Your order number is ' . $orderCode . '.',
     'order'     => array(
-        'id'           => $orderId,
-        'code'         => $orderCode,
-        'subtotal'     => $subtotal,
-        'deliveryFee'  => $deliveryFee,
-        'total'        => $total,
-        'status'       => 'pending',
-        'itemCount'    => array_sum(array_map(function ($l) { return (int) $l['quantity']; }, $lines)),
-        'placedAt'     => date('c')
+        'id'               => $orderId,
+        'code'             => $orderCode,
+        'subtotal'         => $subtotal,
+        'deliveryFee'      => $deliveryFee,
+        'total'            => $total,
+        'status'           => 'pending',
+        'paymentReference' => $paymentReference,
+        'itemCount'        => array_sum(array_map(function ($l) { return (int) $l['quantity']; }, $lines)),
+        'placedAt'         => date('c')
     )
 ), 201);
