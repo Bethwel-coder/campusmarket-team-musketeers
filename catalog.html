@@ -10,56 +10,59 @@
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
-  <header class="header">
+  <header class="header" role="banner">
     <div class="container nav">
-      <a href="index.html" class="logo">Campus<span>Market</span></a>
-      <nav>
-        <ul class="nav-links">
+      <a href="index.html" class="logo" aria-label="CampusMarket Home">Campus<span>Market</span></a>
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links" id="navLinks">
           <li><a href="index.html">Home</a></li>
-          <li><a href="catalog.html">Shop</a></li>
+          <li><a href="catalog.html" aria-current="page">Shop</a></li>
           <li><a href="register.html">Register</a></li>
         </ul>
       </nav>
       <div class="nav-icons">
-        <a href="cart.html" aria-label="Cart" class="cart">&#128722;<span class="cart-count" style="display:none;">0</span></a>
+        <a href="cart.html" aria-label="Shopping cart" class="cart">&#128722;<span class="cart-count" style="display:none;" aria-live="polite">0</span></a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">&#9776;</button>
       </div>
     </div>
   </header>
 
-  <main>
-    <section class="section" id="catalog">
+  <main id="main-content" tabindex="-1">
+    <section class="section" id="catalog" aria-labelledby="catalog-heading">
       <div class="container">
         <div class="section-head">
-          <h1>Product Catalog</h1>
-          <p>Browse, search, and filter products from your campus marketplace.</p>
+          <h1 id="catalog-heading">Product Catalog</h1>
+          <p>Browse, search, and filter products from your campus marketplace. Free delivery on orders over KSh 6,500.</p>
         </div>
 
-        <div class="catalog-controls">
+        <div class="catalog-controls" role="region" aria-label="Catalog filters and order estimate">
           <div class="search-row">
+            <label for="searchBox" class="sr-only">Search products</label>
             <input type="text" id="searchBox" placeholder="Search products..." />
             <button type="button" id="clearSearchBtn" class="clear-search">Clear</button>
           </div>
-          <div class="category-buttons">
-            <button type="button" class="cat-btn active" data-category="all">All</button>
-            <button type="button" class="cat-btn" data-category="Fashion">Fashion</button>
-            <button type="button" class="cat-btn" data-category="Electronics">Electronics</button>
-            <button type="button" class="cat-btn" data-category="Accessories">Accessories</button>
-            <button type="button" class="cat-btn" data-category="Home &amp; Living">Home &amp; Living</button>
-            <button type="button" class="cat-btn" data-category="Stationaries">Stationaries</button>
-            <button type="button" class="cat-btn" data-category="Sale">Sale</button>
-            <button type="button" class="cat-btn" data-category="New Arrivals">New Arrivals</button>
+          <div class="category-buttons" role="group" aria-label="Filter by category">
+            <button type="button" class="cat-btn active" data-category="all" aria-pressed="true">All</button>
+            <button type="button" class="cat-btn" data-category="Fashion" aria-pressed="false">Fashion</button>
+            <button type="button" class="cat-btn" data-category="Electronics" aria-pressed="false">Electronics</button>
+            <button type="button" class="cat-btn" data-category="Accessories" aria-pressed="false">Accessories</button>
+            <button type="button" class="cat-btn" data-category="Home &amp; Living" aria-pressed="false">Home &amp; Living</button>
+            <button type="button" class="cat-btn" data-category="Stationaries" aria-pressed="false">Stationaries</button>
+            <button type="button" class="cat-btn" data-category="Sale" aria-pressed="false">Sale</button>
+            <button type="button" class="cat-btn" data-category="New Arrivals" aria-pressed="false">New Arrivals</button>
           </div>
           <button type="button" id="recalcBtn">Recalculate Total</button>
-          <div class="running-total">
+          <div class="running-total" role="status" aria-live="polite">
             Estimated Total: <span id="runningTotal">KSh 0</span>
-            <span id="shippingHint"></span>
+            <span id="shippingHint"> (Free delivery on orders over KSh 6,500)</span>
           </div>
-          <p id="totalNote" class="total-note"></p>
+          <p id="totalNote" class="total-note" role="status" aria-live="polite"></p>
         </div>
 
-        <div id="searchSpinner" class="search-spinner" style="display:none;">
-          <span class="spinner-circle"></span>
+        <div id="searchSpinner" class="search-spinner" style="display:none;" role="status" aria-live="polite">
+          <span class="spinner-circle" aria-hidden="true"></span>
           <span class="spinner-text">Searching products...</span>
         </div>
 
@@ -67,16 +70,15 @@
           <h2>Featured products that match your filter</h2>
           <div class="slideshow">
             <button type="button" id="prevBtn" class="nav-arrow" aria-label="Previous image">&#10094;</button>
-            <div id="galleryTrack" class="gallery-track"></div>
+            <div id="galleryTrack" class="gallery-track" role="region" aria-label="Slideshow items" aria-live="polite"></div>
             <button type="button" id="nextBtn" class="nav-arrow" aria-label="Next image">&#10095;</button>
           </div>
-          <p id="slideCounter" class="slide-counter"></p>
+          <p id="slideCounter" class="slide-counter" aria-live="polite"></p>
         </section>
 
-        <p id="noResults" class="no-results" style="display:none;">No results found. Try a different keyword or category.</p>
+        <p id="noResults" class="no-results" style="display:none;" role="status" aria-live="polite">No results found. Try a different keyword or category.</p>
 
-        <div class="product-grid">
-
+        <div class="product-grid" aria-label="Product list">
           <article class="product-card" data-id="denim-jacket">
             <div class="product-img">
               <span class="tag">New</span>
@@ -88,7 +90,7 @@
               <p class="product-desc">Timeless mid-wash denim jacket, great for layering on cool campus evenings.</p>
               <div class="product-bottom">
                 <span class="price">KSh 1,559</span>
-                <button class="add-btn">Add to Cart</button>
+                <button type="button" class="add-btn">Add to Cart</button>
               </div>
             </div>
           </article>
@@ -104,7 +106,7 @@
               <p class="product-desc">Over-ear Bluetooth headphones with noise isolation and all-day battery.</p>
               <div class="product-bottom">
                 <span class="price">KSh 1,299</span>
-                <button class="add-btn">Add to Cart</button>
+                <button type="button" class="add-btn">Add to Cart</button>
               </div>
             </div>
           </article>
@@ -119,7 +121,7 @@
               <p class="product-desc">Minimalist analog watch with a genuine leather strap and quartz movement.</p>
               <div class="product-bottom">
                 <span class="price">KSh 1,819</span>
-                <button class="add-btn">Add to Cart</button>
+                <button type="button" class="add-btn">Add to Cart</button>
               </div>
             </div>
           </article>
@@ -135,7 +137,7 @@
               <p class="product-desc">Adjustable LED desk lamp with warm and cool light modes for late-night study.</p>
               <div class="product-bottom">
                 <span class="price">KSh 2,729</span>
-                <button class="add-btn">Add to Cart</button>
+                <button type="button" class="add-btn">Add to Cart</button>
               </div>
             </div>
           </article>
@@ -150,7 +152,7 @@
               <p class="product-desc">Lightweight everyday canvas sneakers with a cushioned sole and classic look.</p>
               <div class="product-bottom">
                 <span class="price">KSh 1,949</span>
-                <button class="add-btn">Add to Cart</button>
+                <button type="button" class="add-btn">Add to Cart</button>
               </div>
             </div>
           </article>
@@ -166,7 +168,7 @@
               <p class="product-desc">Compact voice-controlled smart speaker with rich sound for your dorm room.</p>
               <div class="product-bottom">
                 <span class="price">KSh 1,689</span>
-                <button class="add-btn">Add to Cart</button>
+                <button type="button" class="add-btn">Add to Cart</button>
               </div>
             </div>
           </article>
@@ -182,7 +184,7 @@
               <p class="product-desc">Assorted study books and notebooks to keep your coursework organised.</p>
               <div class="product-bottom">
                 <span class="price">KSh 850</span>
-                <button class="add-btn">Add to Cart</button>
+                <button type="button" class="add-btn">Add to Cart</button>
               </div>
             </div>
           </article>
@@ -198,17 +200,16 @@
               <p class="product-desc">Smooth-writing ballpoint pens, perfect for lectures and quick notes.</p>
               <div class="product-bottom">
                 <span class="price">KSh 150</span>
-                <button class="add-btn">Add to Cart</button>
+                <button type="button" class="add-btn">Add to Cart</button>
               </div>
             </div>
           </article>
-
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="footer">
+  <footer class="footer" role="contentinfo">
     <div class="footer-bottom">
       <p>&copy; 2026 CampusMarket. All rights reserved.</p>
     </div>
