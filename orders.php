@@ -8,7 +8,6 @@ requireLogin();
 $user = currentUser();
 $userId = (int) $user['id'];
 
-
 if (isset($_GET['code']) && $_GET['code'] !== '') {
     $order = dbOne(
         'SELECT order_id, order_code, subtotal, delivery_fee, total, status,
@@ -37,7 +36,6 @@ if (isset($_GET['code']) && $_GET['code'] !== '') {
     sendJson(array('ok' => true, 'order' => $order, 'items' => $items));
 }
 
-
 $orders = dbAll(
     'SELECT o.order_id, o.order_code, o.total, o.status, o.placed_at,
             (SELECT COALESCE(SUM(quantity), 0) FROM order_items i WHERE i.order_id = o.order_id) AS item_count
@@ -46,7 +44,6 @@ $orders = dbAll(
      ORDER BY o.placed_at DESC, o.order_id DESC',
     array(':uid' => $userId)
 );
-
 
 foreach ($orders as $i => $o) {
     $orders[$i]['total'] = (float) $o['total'];
