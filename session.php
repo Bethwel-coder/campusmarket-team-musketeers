@@ -9,10 +9,9 @@ enforceIdleTimeout();
 $user = currentUser();
 
 sendJson(array(
-    'ok'          => true,
-    'loggedIn'    => $user !== null,
-    'user'        => $user,
-    
+    'ok'              => true,
+    'loggedIn'        => $user !== null,
+    'user'            => $user,
     'rememberedEmail' => isset($_COOKIE[COOKIE_EMAIL]) ? $_COOKIE[COOKIE_EMAIL] : '',
-    'idleTimeout' => 1800
+    'idleTimeout'     => 1800
 ));
