@@ -14,7 +14,6 @@ $email = isset($body['email']) ? trim($body['email']) : '';
 $password = isset($body['password']) ? $body['password'] : '';
 $confirm = isset($body['confirmPassword']) ? $body['confirmPassword'] : '';
 
-
 if ($fullName === '') {
     sendError('Full name is required.', 422);
 }
@@ -34,12 +33,10 @@ if ($password !== $confirm) {
     sendError('The two passwords do not match.', 422);
 }
 
-
 $existing = dbOne('SELECT user_id FROM users WHERE email = :email', array(':email' => $email));
 if ($existing) {
     sendError('An account with that email already exists.', 409);
 }
-
 
 try {
     dbRun(
@@ -47,13 +44,10 @@ try {
         array(
             ':name'  => $fullName,
             ':email' => $email,
-            
             ':hash'  => password_hash($password, PASSWORD_DEFAULT)
         )
     );
 } catch (PDOException $e) {
-    
-    
     if ((string) $e->getCode() === '23000') {
         sendError('An account with that email already exists.', 409);
     }
@@ -64,7 +58,6 @@ $newUser = dbOne(
     'SELECT user_id, full_name, email FROM users WHERE user_id = :id',
     array(':id' => dbLastId())
 );
-
 
 startUserSession($newUser);
 $_SESSION['last_active'] = time();
