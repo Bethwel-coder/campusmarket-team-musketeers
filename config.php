@@ -1,31 +1,14 @@
 <?php
 
-
-
-
-
 require_once __DIR__ . '/db.php';
 require_once dirname(__DIR__) . '/database/session_handler.php';
 
-
-
-
-
-
-
-
-
 if (session_status() === PHP_SESSION_NONE) {
-    
-    
-    
-    
-    
     $isHttps = (!empty($_SERVER['HTTPS']) && strtolower($_SERVER['HTTPS']) !== 'off')
         || (isset($_SERVER['SERVER_PORT']) && (int) $_SERVER['SERVER_PORT'] === 443);
 
     session_set_cookie_params(array(
-        'lifetime' => 0,          
+        'lifetime' => 0,
         'path'     => '/',
         'domain'   => '',
         'secure'   => $isHttps,
@@ -33,25 +16,23 @@ if (session_status() === PHP_SESSION_NONE) {
         'samesite' => 'Lax'
     ));
 
-    
     ini_set('session.use_strict_mode', '1');
     ini_set('session.use_only_cookies', '1');
 
-    
     try {
         $handler = new CampusMarketSessionHandler(db(), 1800);
         session_set_save_handler($handler, true);
     } catch (Throwable $e) {
-        
-        
+        // Fall back to default session storage if DB handler cannot initialize.
     }
 
     session_start();
 }
 
-
 define('REMEMBER_SECONDS', 30 * 24 * 60 * 60);
-
+define('COOKIE_EMAIL', 'cm_email');
+define('COOKIE_THEME', 'cm_theme');
+define('COOKIE_CATEGORY', 'cm_last_category');
 
 function startUserSession($user)
 {
@@ -63,7 +44,6 @@ function startUserSession($user)
     );
     $_SESSION['login_at'] = time();
 }
-
 
 function setRememberCookie($userId, $token)
 {
@@ -86,14 +66,12 @@ function clearRememberCookie()
     ));
 }
 
-
 function storeRememberToken($userId, $userAgent = '')
 {
     try {
         $token = bin2hex(random_bytes(32));
         $hash = hash('sha256', $token);
 
-        
         dbRun('DELETE FROM remember_tokens WHERE expires_at < NOW()');
 
         dbRun(
@@ -112,7 +90,6 @@ function storeRememberToken($userId, $userAgent = '')
     }
 }
 
-
 function restoreRememberedUser()
 {
     if (!empty($_SESSION['user']) || empty($_COOKIE['cm_remember'])) {
@@ -128,7 +105,6 @@ function restoreRememberedUser()
     $token = $parts[1];
 
     try {
-        
         $rows = dbAll(
             'SELECT rt.token_id, rt.token_hash, u.user_id, u.full_name, u.email
              FROM remember_tokens rt
@@ -140,7 +116,6 @@ function restoreRememberedUser()
         $wantedHash = hash('sha256', $token);
         $match = null;
         foreach ($rows as $row) {
-            
             if (hash_equals($row['token_hash'], $wantedHash)) {
                 $match = $row;
                 break;
@@ -155,14 +130,12 @@ function restoreRememberedUser()
         startUserSession($match);
         $_SESSION['last_active'] = time();
     } catch (Throwable $e) {
-        
+        // Ignore token restoration errors on request startup.
     }
 }
 
-
 function endUserSession()
 {
-    
     if (!empty($_COOKIE['cm_remember'])) {
         $parts = explode(':', $_COOKIE['cm_remember'], 2);
         if (count($parts) === 2) {
@@ -170,7 +143,7 @@ function endUserSession()
                 dbRun('DELETE FROM remember_tokens WHERE token_hash = :hash',
                     array(':hash' => hash('sha256', $parts[1])));
             } catch (Throwable $e) {
-                
+                // Ignore cleanup errors during logout.
             }
         }
     }
@@ -193,18 +166,6 @@ function endUserSession()
     clearRememberCookie();
 }
 
-
-
-
-define('DATA_DIR', dirname(__DIR__) . DIRECTORY_SEPARATOR . 'data');
-define('PRODUCTS_FILE', DATA_DIR . DIRECTORY_SEPARATOR . 'products.json');
-define('USERS_FILE', DATA_DIR . DIRECTORY_SEPARATOR . 'users.json');
-
-
-
-
-
-
 function sendJson($data, $statusCode = 200)
 {
     http_response_code($statusCode);
@@ -214,12 +175,10 @@ function sendJson($data, $statusCode = 200)
     exit;
 }
 
-
 function sendError($message, $statusCode = 400)
 {
     sendJson(array('ok' => false, 'error' => $message), $statusCode);
 }
-
 
 function requireMethod($allowed)
 {
@@ -229,7 +188,6 @@ function requireMethod($allowed)
         sendError('Method not allowed. Use ' . $allowed . '.', 405);
     }
 }
-
 
 function readJsonBody()
 {
@@ -241,26 +199,10 @@ function readJsonBody()
     return is_array($decoded) ? $decoded : null;
 }
 
-
-function readJsonFile($path)
-{
-    if (!is_file($path)) {
-        return null;
-    }
-    $raw = file_get_contents($path);
-    if ($raw === false) {
-        return null;
-    }
-    $decoded = json_decode($raw, true);
-    return is_array($decoded) ? $decoded : null;
-}
-
-
 function money($value)
 {
     return round((float) $value, 2);
 }
-
 
 function isoTime($value)
 {
@@ -271,7 +213,6 @@ function isoTime($value)
     return $stamp === false ? (string) $value : date('c', $stamp);
 }
 
-
 function currentUser()
 {
     if (empty($_SESSION['user'])) {
@@ -280,14 +221,12 @@ function currentUser()
     return $_SESSION['user'];
 }
 
-
 function requireLogin()
 {
     if (currentUser() === null) {
         sendError('You must be logged in to do that. Please log in first.', 401);
     }
 }
-
 
 function enforceIdleTimeout($seconds = 1800)
 {
@@ -299,21 +238,6 @@ function enforceIdleTimeout($seconds = 1800)
     }
     $_SESSION['last_active'] = time();
 }
-
-
-
-
-
-
-
-define('COOKIE_EMAIL', 'cm_email');
-define('COOKIE_THEME', 'cm_theme');
-define('COOKIE_CATEGORY', 'cm_last_category');
-
-
-
-
-
 
 function productToJson($row)
 {
@@ -328,8 +252,6 @@ function productToJson($row)
         'description' => $row['description']
     );
 
-    
-    
     if (!empty($row['tag'])) {
         $out['tag'] = $row['tag'];
     }
@@ -340,7 +262,6 @@ function productToJson($row)
         $out['newArrival'] = true;
     }
 
-    
     $order = array('id', 'name', 'category', 'price', 'stock', 'tag', 'newArrival', 'sale', 'image', 'alt', 'description');
     $sorted = array();
     foreach ($order as $key) {
@@ -351,14 +272,12 @@ function productToJson($row)
     return $sorted;
 }
 
-
 function fetchProducts($search = '', $category = '')
 {
     $sql = 'SELECT * FROM v_product_catalogue WHERE 1 = 1';
     $params = array();
 
     if ($search !== '') {
-        
         $sql .= ' AND (name LIKE :term OR description LIKE :term)';
         $params[':term'] = '%' . $search . '%';
     }
@@ -384,19 +303,16 @@ function fetchProducts($search = '', $category = '')
     return $list;
 }
 
-
 function findProductBySlug($slug)
 {
     $row = dbOne('SELECT * FROM v_product_catalogue WHERE slug = :slug', array(':slug' => $slug));
     return $row ? productToJson($row) : null;
 }
 
-
 function findProductRowBySlug($slug)
 {
     return dbOne('SELECT * FROM v_product_catalogue WHERE slug = :slug', array(':slug' => $slug));
 }
-
 
 function getOrCreateOpenCart($userId)
 {
@@ -411,7 +327,6 @@ function getOrCreateOpenCart($userId)
     dbRun("INSERT INTO carts (user_id, status) VALUES (:uid, 'open')", array(':uid' => (int) $userId));
     return dbLastId();
 }
-
 
 function loadUserCart($userId)
 {
@@ -453,7 +368,6 @@ function loadUserCart($userId)
     );
 }
 
-
 function addCartLine($cartId, $productRow, $qty)
 {
     $productId = (int) $productRow['product_id'];
@@ -469,7 +383,6 @@ function addCartLine($cartId, $productRow, $qty)
         return 0;
     }
 
-    
     $newQty = min($newQty, $stock);
 
     if ($existing) {
@@ -491,6 +404,5 @@ function addCartLine($cartId, $productRow, $qty)
     }
     return $newQty;
 }
-
 
 restoreRememberedUser();
