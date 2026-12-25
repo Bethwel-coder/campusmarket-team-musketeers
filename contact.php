@@ -4,7 +4,6 @@ require __DIR__ . '/config.php';
 
 $method = strtoupper($_SERVER['REQUEST_METHOD']);
 
-
 if ($method === 'GET') {
     requireLogin();
     $user = currentUser();
@@ -19,7 +18,6 @@ if ($method === 'GET') {
     );
     sendJson(array('ok' => true, 'messages' => $messages));
 }
-
 
 requireMethod('POST');
 
